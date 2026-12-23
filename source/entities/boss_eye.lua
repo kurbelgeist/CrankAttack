@@ -109,6 +109,7 @@ function BossEye:_update_fight()
         -- the ring pulls itself inward around the survivor.
         if self.eyes_alive <= 1 then
             for _, e in ipairs(self.escorts) do e:release(e.y) end
+            self.wants_escort = false   -- one falling due right now would hang in the air
             self.state = "converge"
             self.invulnerable = true
             self.telegraph = 0
