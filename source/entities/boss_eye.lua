@@ -108,6 +108,7 @@ function BossEye:_update_fight()
         -- The last eye alive is the trigger: escorts stop, attacks stop, and
         -- the ring pulls itself inward around the survivor.
         if self.eyes_alive <= 1 then
+            for _, e in ipairs(self.escorts) do e:release(e.y) end
             self.state = "converge"
             self.invulnerable = true
             self.telegraph = 0
@@ -219,6 +220,12 @@ function BossEye:test_hit(laser)
             self:begin_death()
         end
         return BOSS_HIT_DAMAGED, best.x, best.y
+    end
+
+    -- Two shots in one frame must not take the last two eyes: the final phase
+    -- needs one eye to shoot at.
+    if self.eyes_alive <= 1 then
+        return BOSS_HIT_BLOCKED, best.x, best.y + best.r
     end
 
     best.hp -= 1

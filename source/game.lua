@@ -278,7 +278,8 @@ function Game:update()
 
     elseif self.state == STATE_GAME_OVER then
         self.title:update()
-        if pd.buttonJustPressed(pd.kButtonA) then
+        -- A is fire too: ignore it for a moment, or the results flash past
+        if self.state_timer > 40 and pd.buttonJustPressed(pd.kButtonA) then
             self:_set_state(STATE_START)
         end
         self.title:draw_game_over(self.score, self.high_score:best(), self.was_record)
