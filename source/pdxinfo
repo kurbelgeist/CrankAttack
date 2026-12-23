@@ -1,0 +1,7 @@
+name=CrankAttack
+author=Kai Kunze
+description=Crank the ship. Blast the demons. Earn rapid fire.
+bundleID=de.kaikunze.crankattack
+version=1.1.1
+buildNumber=3
+imagePath=images/

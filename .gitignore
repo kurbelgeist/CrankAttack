@@ -1,0 +1,9 @@
+.DS_Store
+*.pdx/
+*.pdx.zip
+__pycache__/
+
+# Third-party reference material. Studied for design facts only; never
+# redistributed and never compiled into the game. pdc does not see this
+# directory, and neither should any repo.
+reference/
