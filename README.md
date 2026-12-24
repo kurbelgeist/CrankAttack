@@ -17,3 +17,7 @@ Needs the [Playdate SDK](https://play.date/dev/).
 pdc source CrankAttack.pdx
 open CrankAttack.pdx
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
